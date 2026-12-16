@@ -5,7 +5,7 @@ BIN=(01_numbers 03_tree_part-1 03_tree_part-2)
 declare -A OUTPUT
 OUTPUT["01_numbers"]=186276
 OUTPUT["03_tree_part-1"]=30
-OUTPUT["03_tree_part-2"]=1960
+OUTPUT["03_tree_part-2"]=19601
 
 declare -A INPUT
 INPUT["03_tree_part-1"]=03_tree_part1.txt
