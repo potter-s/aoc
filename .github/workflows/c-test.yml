@@ -1,0 +1,32 @@
+name: Compile and Test C Program
+
+on:
+  push:
+#   branches:
+#     - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up GCC
+        run: sudo apt-get install -y gcc
+
+      - name: Build binaries
+        run: ./build.sh
+
+      - name: Run tests
+        run: |
+          if ./test.sh; then
+            echo "Tests passed"
+          else
+            echo "Tests failed"
+            exit 1
+          fi
