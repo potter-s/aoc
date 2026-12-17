@@ -7,13 +7,13 @@ OUTPUT["01_numbers"]=186276
 OUTPUT["02_robot_part-1"]=30
 OUTPUT["03_tree_part-1"]=30
 OUTPUT["03_tree_part-2"]=196
+OUTPUT["07_shovel_part-1.py"]=10185,13797
 OUTPUT["08_password.py"]=dceacbed
 
 declare -A INPUT
 INPUT["02_robot_part-1"]=02_robot_input_part-1.txt
 INPUT["03_tree_part-1"]=03_tree_input_part-1.txt
 INPUT["03_tree_part-2"]=03_tree_input_part-2.txt
-INPUT["08_password.py"]=08_input
 
 ERR=0
 
@@ -33,7 +33,7 @@ do
 	fi
 done
 
-PYTHON=(08_password.py)
+PYTHON=(07_shovel_part-1.py 08_password.py)
 
 for python in ${PYTHON[*]};
 do
