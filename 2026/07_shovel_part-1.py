@@ -8,9 +8,9 @@ shovel = None
 all_points = set()
 ref_points = set()
 
-re_pos = re.compile("(\w+) is at (\d+),(\d+)")
-re_rel = re.compile("(\w+) is ([+-]\d+),([+-]\d+) from (\w+)")
-re_between = re.compile("(\w+) is between (\w+) and (\w+)")
+re_pos = re.compile("(\\w+) is at (\\d+),(\\d+)")
+re_rel = re.compile("(\\w+) is ([+-]\\d+),([+-]\\d+) from (\\w+)")
+re_between = re.compile("(\\w+) is between (\\w+) and (\\w+)")
 
 if len(sys.argv) < 2:
     sys.exit(1)
