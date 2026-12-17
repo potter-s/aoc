@@ -12,9 +12,11 @@ re_pos = re.compile("(\w+) is at (\d+),(\d+)")
 re_rel = re.compile("(\w+) is ([+-]\d+),([+-]\d+) from (\w+)")
 re_between = re.compile("(\w+) is between (\w+) and (\w+)")
 
-fp = open('07_input', 'r')
+if len(sys.argv) < 2:
+    sys.exit(1)
+fp = open(sys.argv[1], 'r')
 
-for line in fp: #sys.stdin:
+for line in fp:
     l = line.strip()
     if 'is at' in l:
         m = re.match(re_pos, l)

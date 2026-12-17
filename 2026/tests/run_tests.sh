@@ -43,7 +43,7 @@ do
 		input=$(echo ${python} | sed 's/_.*/_input/')
 	fi
 	echo python3 ${python} ${input}
-	res=$(python3 ${python} < ${input})
+	res=$(python3 ${python} ${input})
 	if [[ ${res} != ${OUTPUT[$python]} ]]; then
 		echo Failed $python: result ${res} but expected ${OUTPUT[$python]}
 		ERR=$((ERR+1))

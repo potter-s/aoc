@@ -61,7 +61,11 @@ def getchar(indices, n):
 # Cache values to save recomputation
 lookup = {}
 
-for line in sys.stdin:
+if len(sys.argv) < 2:
+    sys.exit(1)
+fp = open(sys.argv[1], 'r')
+
+for line in fp:
     if line.startswith("Seed"):
         seed = line.strip().split()[-1]
     if line.startswith("Password start"):
