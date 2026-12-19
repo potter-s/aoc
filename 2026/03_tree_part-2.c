@@ -43,21 +43,23 @@ int main(int argc, char **argv)
 	size_t len;
 
 	if (argc < 2)
-		return -1;
-	fp = fopen(argv[1], "r");
+		return 1;
+	if (!(fp = fopen(argv[1], "r")))
+		return 1;
 
-	ny = 0;
+	nx = ny = 0;
 	grid = (char **)malloc(0 * sizeof(char *));
 	char *str = NULL;
 	len = 0;
 	while ((getline(&str, &len, fp) != EOF))
 	{
+		if (nx == 0)
+			nx = strlen(str) - 1;
 		grid = (char **)realloc(grid, ++ny * sizeof(char *));
-		grid[ny - 1] = str;
-		str = NULL;
-		len = 0;
+		grid[ny - 1] = strndup(str, nx);
+		//str = NULL;
+		//len = 0;
 	}
-	nx = strlen(grid[0]) - 1;
 
 	for (p1 = 0; p1 < nx * ny; p1++)
 	{
