@@ -16,20 +16,22 @@ int main(int argc, char **argv)
 	int side;
 	int boxes = 0;
 
-	nx = ny = 0;
-	fp = fopen(argv[1], "r");
+	if (argc < 2)
+		return 1;
+	if (!(fp = fopen(argv[1], "r")))
+		return 1;
 
 	grid = (char **)malloc(0 * sizeof(char *));
+	nx = ny = 0;
 	char *str = NULL;
 	while ((getline(&str, &n, fp) != EOF))
 	{
 		ny++;
 		grid = (char **)realloc(grid, ny * sizeof(char *));
-		grid[ny-1] = str;
-		str = NULL;
-		n = 0;
+		if (nx == 0)
+			nx = strlen(str) - 1;
+		grid[ny-1] = strndup(str, nx);
 	}
-	nx = strlen(grid[0]) - 1;
 
 	for (i = 0; i < ny; i++)
 		for (j = 0; j < nx; j++)
