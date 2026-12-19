@@ -1,6 +1,6 @@
 #!/bin/bash
 
-BIN=(01_numbers 02_robot_part-1 03_tree_part-1 03_tree_part-2)
+BIN=(01_numbers 02_robot_part-1 03_tree_part-1 03_tree_part-2 11_warehouse_part-1)
 
 declare -A OUTPUT
 OUTPUT["01_numbers"]=186276
@@ -9,6 +9,7 @@ OUTPUT["03_tree_part-1"]=30
 OUTPUT["03_tree_part-2"]=196
 OUTPUT["07_shovel_part-1.py"]=10185,13797
 OUTPUT["08_password.py"]=dceacbed
+OUTPUT["11_warehouse_part-1"]=3545
 
 declare -A INPUT
 INPUT["02_robot_part-1"]=02_robot_input_part-1.txt
