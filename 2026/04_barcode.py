@@ -38,7 +38,7 @@ if len(sys.argv) < 2:
 total = 0
 with open(sys.argv[1]) as fh:
     for line in fh:
-        for i in range(1, len(line.strip()) + 0):
+        for i in range(1, len(line.strip()) + 1):
             if test(line.rstrip(), i):
                 total += i
                 break
