@@ -9,6 +9,7 @@ OUTPUT["03_tree_part-1"]=30
 OUTPUT["03_tree_part-2"]=196
 OUTPUT["07_shovel_part-1.py"]=10185,13797
 OUTPUT["08_password.py"]=dceacbed
+OUTPUT["10_maze_part-1.py"]=31990333440
 OUTPUT["11_warehouse_part-1"]=3545
 
 declare -A INPUT
@@ -34,7 +35,7 @@ do
 	fi
 done
 
-PYTHON=(07_shovel_part-1.py 08_password.py)
+PYTHON=(07_shovel_part-1.py 08_password.py 10_maze_part-1.py)
 
 for python in ${PYTHON[*]};
 do
