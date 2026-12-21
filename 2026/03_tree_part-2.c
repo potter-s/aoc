@@ -57,8 +57,6 @@ int main(int argc, char **argv)
 			nx = strlen(str) - 1;
 		grid = (char **)realloc(grid, ++ny * sizeof(char *));
 		grid[ny - 1] = strndup(str, nx);
-		//str = NULL;
-		//len = 0;
 	}
 
 	for (p1 = 0; p1 < nx * ny; p1++)
