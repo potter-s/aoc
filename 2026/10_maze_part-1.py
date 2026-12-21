@@ -14,9 +14,6 @@ class Maze():
         return len(self.grid[0]), len(self.grid)
     def start(self, i):
         return self.starts[i]
-    def within(self, x, y):
-        maxx, maxy = self.dim()
-        return 0 <= x < maxx and 0 <= y < maxy
 
 class MazeLoader():
     def __init__(self):
@@ -69,13 +66,13 @@ class MazeSolver():
             (x, y) = queue.pop(0)
             if (x, y) in self.maze.ends:
                 break
-            if self.maze.within(x - 1, y) and not self.maze.at(x - 1, y, '#') and (x - 1, y) not in visited:
+            if not self.maze.at(x - 1, y, '#') and (x - 1, y) not in visited:
                visit(x - 1, y, x, y)
-            if self.maze.within(x, y - 1) and not self.maze.at(x, y - 1, '#') and (x, y - 1) not in visited:
+            if not self.maze.at(x, y - 1, '#') and (x, y - 1) not in visited:
                visit(x, y - 1, x, y)
-            if self.maze.within(x + 1, y) and not self.maze.at(x + 1, y, '#') and (x + 1, y) not in visited:
+            if not self.maze.at(x + 1, y, '#') and (x + 1, y) not in visited:
                visit(x + 1, y, x, y)
-            if self.maze.within(x, y + 1) and not self.maze.at(x, y + 1, '#') and (x, y + 1) not in visited:
+            if not self.maze.at(x, y + 1, '#') and (x, y + 1) not in visited:
                visit(x, y + 1, x, y)
 
         while (x, y) != start:
